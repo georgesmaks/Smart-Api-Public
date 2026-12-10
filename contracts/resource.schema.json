@@ -1,0 +1,103 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://smart-api.invalid/contracts/resource.schema.json",
+  "title": "Smart-API V1 Resource Metadata",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "resource_kind",
+    "provider_account_id",
+    "provider_resource_ref",
+    "catalogue_origin",
+    "operator_state",
+    "test_status",
+    "availability",
+    "display_name",
+    "protocol",
+    "metadata_provenance"
+  ],
+  "properties": {
+    "resource_kind": {
+      "enum": [
+        "MODEL",
+        "API_SERVICE"
+      ]
+    },
+    "provider_account_id": {
+      "type": "string"
+    },
+    "provider_resource_ref": {
+      "type": "string"
+    },
+    "display_name": {
+      "type": "string",
+      "minLength": 1
+    },
+    "protocol": {
+      "type": "string",
+      "minLength": 1
+    },
+    "capabilities": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "uniqueItems": true,
+      "maxItems": 100
+    },
+    "catalogue_origin": {
+      "enum": [
+        "ACCOUNT_DISCOVERY",
+        "OFFICIAL_CATALOGUE",
+        "MANUAL"
+      ]
+    },
+    "metadata_provenance": {
+      "enum": [
+        "OFFICIAL_API",
+        "OFFICIAL_DOCS",
+        "MANUAL",
+        "UNKNOWN"
+      ]
+    },
+    "operator_state": {
+      "enum": [
+        "DISABLED",
+        "ENABLED",
+        "PAUSED"
+      ]
+    },
+    "test_status": {
+      "enum": [
+        "NOT_TESTED",
+        "PASSED",
+        "FAILED"
+      ]
+    },
+    "availability": {
+      "enum": [
+        "UNKNOWN",
+        "AVAILABLE",
+        "DEGRADED",
+        "UNAVAILABLE",
+        "MISSING",
+        "STALE"
+      ]
+    },
+    "last_discovered_at": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "date-time"
+    },
+    "last_tested_at": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "date-time"
+    }
+  }
+}
